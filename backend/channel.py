@@ -13,6 +13,7 @@ class Input:
     label: str
     quantity: str
     unit: str
+    column: int = 0
     min: float = 0
     max: float = 100
     decimals: int = 1
