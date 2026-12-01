@@ -7,7 +7,7 @@ from backend import settings
 from backend.channel_groups import BY_KEY, GAUGES, INPUTS, OUTPUTS, STATUSES
 from backend.command_queue import CommandQueue
 from backend.connection import Connection
-# from backend.log_file import LogFile
+from backend.log_file import LogFile
 from backend.protocol import parse_line
 from backend.telemetry_store import TelemetryStore
 
@@ -16,4 +16,73 @@ SETTINGS_FILE = BASE / "settings.json"
 LOG_FOLDER = BASE / "logs"
 
 class TelemetryController(QObject):
-    pass
+    dataChanged = Signal()
+    linkChanged = Signal()
+    logLine = Signal(str)
+
+    def __init__():
+        super().__init__()
+
+    # ----- From the Rocket -----
+    def _on_line(self, line):
+        pass
+
+
+    # ----- Connection Events -----
+    def _on_opened(self, message):
+        pass
+
+    def _on_closed(self, message):
+        pass
+
+    def _on_error(self, message):
+        pass
+
+    def _on_connection_changed(self):
+        pass
+
+
+    # ----- Helpers -----
+    def _record(self, kind, text, show=True):
+        pass
+
+    def _set_command_status(self, text):
+        pass
+
+    def _refresh_graph(self):
+        pass
+
+    def _tick(self):
+        pass
+
+    def cleanup(self):
+        pass
+
+
+    # ----- Called from QML -----
+    @Slot(QObject)
+    def registerGraph(self, item):
+        pass
+
+    @Slot(str)
+    def selectGauge(self, key):
+        pass
+
+    @Slot(str)
+    def sendCommand(self, key):
+        pass
+
+    @Slot(str)
+    def sendRaw(self, text):
+        pass
+
+    @Slot()
+    def toggleConnection(self):
+        pass
+
+    @Slot()
+    def refreshPorts(self):
+        pass
+
+
+    # ----- QML Reads -----
