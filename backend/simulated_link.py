@@ -15,13 +15,23 @@ class SimulatedLink(QObject):
         self._timer.timeout.connect(self._tick)
 
     def open(self):
-        pass
+        self._rocket = FakeRocket()
+        self._timer.start()
+        self.stateChanged.emit(True, "Connected to TEST MODE (simulated rocket)")
+        self.lineReceived.emit("STARTUP_OK")
 
     def close(self):
-        pass
+        if self._timer.isActive():
+            self._timer.stop()
+            self.stateChanged.emit(False, "Disconnected")
 
     def send(self, data):
-        pass
+        if not self._timer.isActive():
+            return False
+        self._replies += self._rocket.handle(data)
+        return True
 
     def _tick(self):
-        pass
+        while self._replies:
+            self.lineReceived.emit(self._replies.pop(0))
+        self.lineReceived.emit(self._rocket.telemetry())
