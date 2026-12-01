@@ -1,0 +1,53 @@
+import math, random, time
+from backend.channel_groups import INPUTS, OUTPUTS
+
+UNARMED, ARMED, LOADING, LOADED, FIRE, PURGE, PURGED = range(7)
+_KEY_OF_CODE = {output.code: output.key for output in OUTPUTS}
+
+class FakeRocket:
+    def __init__(self, clock=time.monotonic):
+        self._clock = clock
+        self._start = clock()
+        self._text = ""
+        self.state = UNARMED
+
+    def handle(self, data):
+        """Feed bytes the dasbhoard sent. Returns lines to answer."""
+        self._text += data.decode("ascii", errors="replace")
+        *lines, self._text = self._text.split("\n")
+        replies = []
+        for line in lines:
+            parts = line.strip().split(",")
+            if len(parts) == 3 and parts[0] == "CMD" and parts[1].isdigit() and parts[2].isdigit():
+                replies.append(f"ACK,{parts[2]}")
+                self._apply(_KEY_OF_CODE.get(int(parts[1])))
+        return replies
+
+    def _apply(self, key):
+        if key == "arm":
+            self.state = ARMED
+        elif self.state == UNARMED:
+            return
+        elif key == "disarm":
+            self.state = UNARMED
+        elif key == "load" and self.state == ARMED:
+            self.state = LOADING
+        elif key == "loaded" and self.state == LOADING:
+            self.state = LOADED
+        elif key == "fire":
+            self.state = FIRE
+        elif key == "purge":
+            self.state = PURGE
+        elif key == "purged":
+            self.state = PURGED
+
+    def telemetry(self):
+        time = self._clock() - self._start
+        values = {
+            "oxygen": 100,
+            "fuel": 100,
+            "nitrogen": 100,
+            "state": self.state,
+        }
+        fields = [f"{values.get(channel.key, 0):.2f}" for channel in INPUTS]
+        return ",".join(fields) + f",{int(time * 1000)}"
