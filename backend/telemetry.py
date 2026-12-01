@@ -1,4 +1,4 @@
-from comms.config import load_settings
+from backend.config import load_settings
 import serial
 
 class XbeeReader():

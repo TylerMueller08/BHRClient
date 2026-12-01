@@ -1,5 +1,5 @@
-from comms.channel import Input, Output
-from comms.states import GOOD_BAD, SYSTEM_STATES
+from backend.channel import Input, Output
+from backend.states import GOOD_BAD, SYSTEM_STATES
 
 CHANNELS = [
     Input("oxygen", "Oxygen", "percent", "%", min=0, max=2500, color="#004F98"),

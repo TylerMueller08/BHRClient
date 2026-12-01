@@ -1,4 +1,4 @@
-from comms.channel import Input, Output
+from backend.channel import Input, Output
 
 def _need(condition, message):
     if not condition:
