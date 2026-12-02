@@ -20,8 +20,29 @@ class TelemetryController(QObject):
     linkChanged = Signal()
     logLine = Signal(str)
 
-    def __init__():
+    def __init__(self):
         super().__init__()
+        saved = settings.load(SETTINGS_FILE)
+        self._store = TelemetryStore([channel.key for channel in INPUTS])
+        self._logfile = LogFile(LOG_FOLDER)
+        self._connection = Connection(saved["port"], saved["baud"])
+        self._queue = CommandQueue(self._connection.send, self._record, self._set_command_status)
+        self._command_status = "Ready"
+        self._start = time.monotonic()
+        self._active = GAUGES[0].key
+        self._graph = None
+        self._graph_dirty = False
+
+        self._connection.lineReceived.connect(self._on_line)
+        self._connection.opened.connect(self._on_opened)
+        self._connection.closed.connect(self._on_closed)
+        self._connection.error.connect(self._on_error)
+        self._connection.changed.connect(self._on_connection_changed)
+
+        self._timer = QTimer(self)
+        self._timer.setInterval(33)
+        self._timer.timeout.connect(self._tick)
+        self._timer.start()
 
     # ----- From the Rocket -----
     def _on_line(self, line):
