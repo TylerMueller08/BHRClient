@@ -46,19 +46,36 @@ class Connection(QObject):
             self.open()
 
     def open(self):
-        pass
+        if self._link is not None:
+            self._link.deleteLater()
+        self._link = SimulatedLink() if self.port == TEST_PORT else SerialLink(self.port, self.baud)
+        self._link.lineReceived.connect(self._on_line)
+        self._link.stateChange.connect(self._on_state)
+        self._link.error.connect(self.error.emit)
+        self._link.open()
 
     def close(self):
-        pass
+        if self._link is not None:
+            self._link.close()
 
     def send(self, data):
-        pass
+        return self.connected and self._link.send(data)
 
     def _on_line(self, line):
-        pass
+        self._last_line = time.monotonic()
+        self._lines += 1
+        self.lineReceived.emit(line)
 
     def _on_state(self, connected, message):
-        pass
+        was_connected = self.connected
+        self.connected, self.status = connected, message
+        if connected and not was_connected:
+            self._last_line = time.monotonic()
+            self.opened.emit(message)
+        elif was_connected and not connected:
+            self.live, self.rate = False, 0
+            self.closed.emit(message)
+        self.changed.emit()
 
     def _watch(self):
         now = time.monotonic()

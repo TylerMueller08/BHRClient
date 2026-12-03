@@ -44,10 +44,12 @@ class FakeRocket:
     def telemetry(self):
         time = self._clock() - self._start
         values = {
-            "oxygen": 100,
-            "fuel": 100,
-            "nitrogen": 100,
-            "state": self.state,
+            "pt": 95 + 3 * math.sin(time) + random.uniform(-0.5, 0.5),
+            "tank": 12 + random.uniform(-0.05, 0.05),
+            "engine": 60 + random.uniform(-3, 3) if self.state == FIRE else random.uniform(0, 0.3),
+            "cont1": 1,
+            "cont2": 1,
+            "state": self.state
         }
         fields = [f"{values.get(channel.key, 0):.2f}" for channel in INPUTS]
         return ",".join(fields) + f",{int(time * 1000)}"

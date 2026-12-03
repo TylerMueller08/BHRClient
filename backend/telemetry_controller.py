@@ -84,7 +84,6 @@ class TelemetryController(QObject):
         self.linkChanged.emit()
 
 
-
     # ----- Helpers -----
     def _record(self, kind, text, show=True):
         line = self._logfile.write(kind, text)
@@ -156,3 +155,49 @@ class TelemetryController(QObject):
 
 
     # ----- QML Reads -----
+    @Property("QVariantList", constant=True)
+    def gauges(self): return [channel.to_qml() for channel in GAUGES]
+
+    @Property("QVariantList", constant=True)
+    def statuses(self): return [channel.to_qml() for channel in STATUSES]
+
+    @Property("QVariantList", constant=True)
+    def outputs(self): return [channel.to_qml() for channel in OUTPUTS]
+
+    @Property("QVariantMap", notify=dataChanged)
+    def values(self): return self._store.values
+
+    @Property(str, notify=dataChanged)
+    def activeGauge(self): return self._active
+
+    @Property(bool, notify=linkChanged)
+    def connected(self): return self._connection.connected
+
+    @Property(bool, notify=linkChanged)
+    def live(self): return self._connection.live
+
+    @Property(bool, notify=linkChanged)
+    def status(self): return self._connection.status
+
+    @Property(bool, notify=linkChanged)
+    def rate(self): return self._connection.rate
+
+    @Property(bool, notify=linkChanged)
+    def commandStatus(self): return self._command_status
+
+    @Property("QVariantList", notify=linkChanged)
+    def ports(self): return self._connection.ports
+
+    @Property(str, notify=linkChanged)
+    def port(self): return self._connection.port
+
+    @port.setter
+    def port(self, value):
+        self._connection.port = value
+
+    @Property
+    def baud(self): return self._connection.baud
+
+    @baud.setter
+    def baud(self, value):
+        self._connection.baud = int(value)

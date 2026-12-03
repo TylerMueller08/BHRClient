@@ -2,10 +2,12 @@ from backend.channel import Input, Output
 from backend.states import GOOD_BAD, SYSTEM_STATES
 
 CHANNELS = [
-    Input("oxygen", "Oxygen", "percent", "%", column=0, min=0, max=2500, color="#004F98"),
-    Input("fuel", "Fuel", "percent", "%", column=1, min=0, max=50,   color="#00984F", decimals=2),
-    Input("nitrogen", "Nitrogen", "percent", "%", column=2, min=0, max=120,  color="#D97706"),
-    Input("state", "System State", "state", column=3, states=SYSTEM_STATES),
+    Input("pt", "Pressure", "pressure", "psi", column=0, min=0, max=2500, color="#004F98"),
+    Input("tank", "Tank", "force", "lbs", column=1, min=0, max=50,   color="#00984F", decimals=2),
+    Input("engine", "Engine", "force", "lbs", column=2, min=0, max=120,  color="#D97706"),
+    Input("cont1", "Launch Pyro", "continuity", column=3, states=GOOD_BAD),
+    Input("cont2", "Spare Pyro", "continuity", column=4, states=GOOD_BAD),
+    Input("state", "System State", "state", column=5, states=SYSTEM_STATES),
 
     Output("disarm", "DISARM", code=0, color="#4A4F57"),
     Output("arm", "ARM", code=1, color="#A86A00"),
