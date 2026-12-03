@@ -46,64 +46,113 @@ class TelemetryController(QObject):
 
     # ----- From the Rocket -----
     def _on_line(self, line):
-        pass
+        kind, data = parse_line(line)
+        if kind is None:
+            return
+        self._record("RECEIVED", line.strip(), show=(kind != "telemetry"))
+        if kind == "telemetry":
+            self._store.add(data, time.monotonic() - self._start)
+            self._graph_dirty = True
+            self.dataChanged.emit()
+        elif kind == "ack":
+            self._queue.handle_ack(data)
 
 
     # ----- Connection Events -----
     def _on_opened(self, message):
-        pass
+        self._start = time.monotonic()
+        self._store.clear()
+        self.dataChanged.emit()
+        self._refresh_graph()
+        try:
+            self._logfile.open()
+        except OSError as e:
+            self._record("ERROR", f"Could not create log file: {e}")
+
+        settings.save(SETTINGS_FILE, self._connection.port, self._connection.baud)
+        self._record("SYSTEM", message)
 
     def _on_closed(self, message):
-        pass
+        self._record("SYSTEM", message)
+        self._queue.cancel()
+        self._logfile.close()
 
     def _on_error(self, message):
-        pass
+        self._record("ERROR", message)
 
     def _on_connection_changed(self):
-        pass
+        self.linkChanged.emit()
+
 
 
     # ----- Helpers -----
     def _record(self, kind, text, show=True):
-        pass
+        line = self._logfile.write(kind, text)
+        if show:
+            self.logLine.emit(line)
 
     def _set_command_status(self, text):
-        pass
+        self._command_status = text
+        self.linkChanged.emit()
 
     def _refresh_graph(self):
-        pass
+        if self._graph is None:
+            return
+        channel = BY_KEY[self._active]
+        times, values = self._store.series(channel.key)
+        self._graph.update_plot(times, values, channel.label, channel.color, channel.unit)
 
     def _tick(self):
-        pass
+        self._queue.tick()
+        if self._graph_dirty:
+            self._graph_dirty = False
+            self._refresh_graph()
 
     def cleanup(self):
-        pass
+        self._timer.stop()
+        self._connection.close()
+        self._logfile.close()
 
 
     # ----- Called from QML -----
     @Slot(QObject)
     def registerGraph(self, item):
-        pass
+        self._graph = item
+        self._refresh_graph()
 
     @Slot(str)
     def selectGauge(self, key):
-        pass
+        if any(channel.key == key for channel in GAUGES):
+            self._active = key
+            self.dataChanged.emit()
+            self._refresh_graph()
 
     @Slot(str)
     def sendCommand(self, key):
-        pass
+        output = BY_KEY.get(key)
+        if output not in OUTPUTS:
+            return
+        if not self._connection.connected:
+            self._record("ERROR", "Not connected")
+            self._set_command_status("Not connected")
+            return
+        self._queue.send(output)
 
     @Slot(str)
     def sendRaw(self, text):
-        pass
+        text = text.strip()
+        if text and self._connection.send((text + "\n").encode()):
+            self._record("SENT", text)
+        elif text:
+            self._record("ERROR", "Not connected")
 
     @Slot()
     def toggleConnection(self):
-        pass
+        self._connection.toggle()
 
     @Slot()
     def refreshPorts(self):
-        pass
+        self._connection.refresh_ports()
 
 
     # ----- QML Reads -----
