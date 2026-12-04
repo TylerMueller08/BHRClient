@@ -54,10 +54,11 @@ class PyQtGraphItem(QQuickPaintedItem):
         painter.drawPixmap(self.boundingRect().toRect(), self._pixmap)
 
     @Slot(list, list, str, str)
-    def update_plot(self, x_data, y_data, active_gauge, color):
+    def update_plot(self, x_data, y_data, active_gauge, color, unit):
         if not self.plot_widget:
             return
         self.plot_widget.setTitle(f"{active_gauge}", color="#cccccc", size="11pt")
+        self.plot_widget.setLabel("left", f"{active_gauge} ({unit})" if unit else active_gauge, color="#cccccc")
         self.curve.setPen(pg.mkPen(color=color, width=2.5))
         self.curve.setData(x_data, y_data)
         self._render_plot()

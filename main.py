@@ -4,9 +4,11 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtQml import QQmlApplicationEngine, qmlRegisterType
 from PySide6.QtGui import QIcon
 
-from threads.CameraHandler import CameraHandler
-from threads.TelemetryController import TelemetryController
+from backend.camera_handler import CameraHandler
+from backend.telemetry_controller import TelemetryController
 from widgets.PyQtGraph import PyQtGraphItem
+
+os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")   # lets QML controls use the dark colours
 
 def main():
     if os.name == 'nt':

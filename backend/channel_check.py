@@ -12,5 +12,5 @@ def check(channels):
     _need(len({channel.key for channel in channels}) == len(channels), "Two channels share an identical key.")
     _need(len({channel.code for channel in outputs}) == len(outputs), "Two outputs share an identical command code.")
     _need(all(channel.max > channel.min for channel in inputs if channel.is_gauge), "A gauge needs a greater maximum than minimum.")
-    _need(any(channel.is_guage for channel in inputs), "Must have at least one gauge input.")
+    _need(any(channel.is_gauge for channel in inputs), "Must have at least one gauge input.")
     

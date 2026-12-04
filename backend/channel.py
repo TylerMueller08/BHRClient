@@ -7,18 +7,18 @@ A channel is a singular named quantity sent across the link:
 
 from dataclasses import dataclass, field
 
-@dataclass
+@dataclass(frozen=True)
 class Input:
     key: str
     label: str
     quantity: str
-    unit: str
+    unit: str = ""
     column: int = 0
     min: float = 0
     max: float = 100
     decimals: int = 1
     color: str = "#CCCCCC"
-    states: dict = field(default_factor=dict)
+    states: dict = field(default_factory=dict)
 
     @property
     def is_gauge(self):

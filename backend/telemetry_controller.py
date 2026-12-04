@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject, QTimer, Property, Signal, Slot
 
-from backend import settings
+from backend import config
 from backend.channel_groups import BY_KEY, GAUGES, INPUTS, OUTPUTS, STATUSES
 from backend.command_queue import CommandQueue
 from backend.connection import Connection
@@ -12,7 +12,7 @@ from backend.protocol import parse_line
 from backend.telemetry_store import TelemetryStore
 
 BASE = Path(__file__).resolve().parent.parent
-SETTINGS_FILE = BASE / "settings.json"
+CONFIG_FILE = BASE / "config.json"
 LOG_FOLDER = BASE / "logs"
 
 class TelemetryController(QObject):
@@ -22,7 +22,7 @@ class TelemetryController(QObject):
 
     def __init__(self):
         super().__init__()
-        saved = settings.load(SETTINGS_FILE)
+        saved = config.load(CONFIG_FILE)
         self._store = TelemetryStore([channel.key for channel in INPUTS])
         self._logfile = LogFile(LOG_FOLDER)
         self._connection = Connection(saved["port"], saved["baud"])
@@ -69,7 +69,7 @@ class TelemetryController(QObject):
         except OSError as e:
             self._record("ERROR", f"Could not create log file: {e}")
 
-        settings.save(SETTINGS_FILE, self._connection.port, self._connection.baud)
+        config.save(CONFIG_FILE, self._connection.port, self._connection.baud)
         self._record("SYSTEM", message)
 
     def _on_closed(self, message):
@@ -195,7 +195,7 @@ class TelemetryController(QObject):
     def port(self, value):
         self._connection.port = value
 
-    @Property
+    @Property(int, notify=linkChanged)
     def baud(self): return self._connection.baud
 
     @baud.setter
