@@ -78,40 +78,21 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
             spacing: 15
 
-            Gauge {
-                title: "Oxygen"
-                value: telemetry ? telemetry.oxygen : 0
-                minValue: 0
-                maxValue: 100
-                unit: "%"
-                decimals: 1
-                accentColor: "#004F98"
-                selected: telemetry ? telemetry.activeGauge === title : false
-                onClicked: telemetry.selectGauge(title)
-            }
+            Repeater {
+                model: telemetry.gauges
 
-            Gauge {
-                title: "Fuel"
-                value: telemetry ? telemetry.fuel : 0
-                minValue: 0
-                maxValue: 100
-                unit: "%"
-                decimals: 1
-                accentColor: "#00984F"
-                selected: telemetry ? telemetry.activeGauge === title : false
-                onClicked: telemetry.selectGauge(title)
-            }
-
-            Gauge {
-                title: "Nitrogen"
-                value: telemetry ? telemetry.nitrogen : 0
-                minValue: 0
-                maxValue: 100
-                unit: "%"
-                decimals: 1
-                accentColor: "#D97706"
-                selected: telemetry ? telemetry.activeGauge === title : false
-                onClicked: telemetry.selectGauge(title)
+                Gauge {
+                    title: modelData.label
+                    value: telemetry.values[modelData.key]
+                    minValue: modelData.min
+                    maxValue: modelData.max
+                    unit: modelData.unit
+                    decimals: modelData.decimals
+                    accentColor: modelData.color
+                    opacity: telemetry.live ? 1.0 : 0.4
+                    selected: telemetry.activeGauge === modelData.key
+                    onClicked: telemetry.selectGauge(modelData.key)
+                }
             }
         }
     }
