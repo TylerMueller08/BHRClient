@@ -17,7 +17,7 @@ class SimulatedLink(QObject):
     def open(self):
         self._rocket = FakeRocket()
         self._timer.start()
-        self.stateChanged.emit(True, "Connected to Test Mode")
+        self.stateChanged.emit(True, "Connected")
         self.lineReceived.emit("STARTUP_OK")
 
     def close(self):

@@ -2,7 +2,7 @@ import QtQuick
 
 Rectangle {
     width: 150
-    height: 50
+    height: 56
     color: "transparent"
 
     Text {

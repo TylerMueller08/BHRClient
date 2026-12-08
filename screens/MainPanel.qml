@@ -17,13 +17,6 @@ Rectangle {
         anchors.margins: 15
         spacing: 15
 
-        RowLayout {
-            id: topRow
-            Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
-
-            Timer { }
-        }
-
         Item {
             id: middleRow
             Layout.fillWidth: true

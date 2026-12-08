@@ -1,9 +1,14 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "../widgets"
 
 Pane {
-    padding: 10
+    topPadding: 0
+    bottomPadding: 0
+    leftPadding: 20
+    rightPadding: 20
+
     background: Rectangle { color: "#191A1B"; radius: 10 }
 
     palette.button: "#22252A"
@@ -14,14 +19,22 @@ Pane {
     palette.text: "#CCCCCC"
     palette.highlight: "#2F343A"
     palette.highlightedText: "#FFFFFF"
+    
+    font.family: "Segoe UI"
+    font.pointSize: 10
+    font.weight: Font.DemiBold
 
     RowLayout {
         anchors.fill: parent
-        spacing: 10
+        spacing: 12
 
-        Rectangle {
-            width: 14; height: 14; radius: 7
-            color: !telemetry.connected ? "#CC0000" : (telemetry.live ? "#2E9E4F" : "#D97706")
+        TMinus {
+            Layout.fillHeight: true
+        }
+
+        // Flexible Box
+        Item {
+            Layout.fillWidth: true
         }
 
         ComboBox {
@@ -56,12 +69,18 @@ Pane {
         }
 
         Text {
-            Layout.fillWidth: true
-            text: telemetry.status + (telemetry.connected ? "   |   " + telemetry.rate + " Hz" : "")
+            text: telemetry.status
             color: "#cccccc"
             elide: Text.ElideRight
             font.family: "Segoe UI"
             font.pixelSize: 14
+        }
+
+        Rectangle {
+            Layout.preferredWidth: 14
+            Layout.preferredHeight: 14
+            radius: 7
+            color: !telemetry.connected ? "#CC0000" : (telemetry.live ? "#2E9E4F" : "#D97706")
         }
     }
 }
