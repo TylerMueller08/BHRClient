@@ -50,7 +50,7 @@ class Connection(QObject):
             self._link.deleteLater()
         self._link = SimulatedLink() if self.port == TEST_PORT else SerialLink(self.port, self.baud)
         self._link.lineReceived.connect(self._on_line)
-        self._link.stateChange.connect(self._on_state)
+        self._link.stateChanged.connect(self._on_state)
         self._link.error.connect(self.error.emit)
         self._link.open()
 

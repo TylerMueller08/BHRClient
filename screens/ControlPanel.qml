@@ -20,7 +20,7 @@ Rectangle {
 
             Text {
                 anchors.centerIn: parent
-                text: "Launch"
+                text: "Arm"
                 font.family: "Segoe UI"
                 font.weight: Font.Bold
                 font.pointSize: 24

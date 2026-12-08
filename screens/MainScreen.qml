@@ -15,6 +15,11 @@ Item {
             Layout.fillHeight: true
             spacing: 10
 
+            StatusPanel {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 56
+            }
+
             MainPanel {
                 Layout.fillWidth: true
                 Layout.fillHeight: true

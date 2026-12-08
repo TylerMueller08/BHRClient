@@ -189,10 +189,10 @@ class TelemetryController(QObject):
     @Property(bool, notify=linkChanged)
     def live(self): return self._connection.live
 
-    @Property(bool, notify=linkChanged)
+    @Property(str, notify=linkChanged)
     def status(self): return self._connection.status
 
-    @Property(bool, notify=linkChanged)
+    @Property(int, notify=linkChanged)
     def rate(self): return self._connection.rate
 
     @Property(bool, notify=linkChanged)
