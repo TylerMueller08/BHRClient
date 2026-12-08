@@ -3,11 +3,11 @@ import QtQuick.Controls
 
 Window {
     visible: true
-    width: 1600; height: 900
+    width: 1440; height: 810
     title: "Blue Horizon Rocketry Application"
 
-    minimumWidth: 1600
-    minimumHeight: 900
+    minimumWidth: 1440
+    minimumHeight: 810
 
     property alias fullscreenLayer: fullscreenLayer
 

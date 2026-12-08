@@ -30,6 +30,7 @@ Pane {
             model: telemetry.ports
             currentIndex: telemetry.ports.indexOf(telemetry.port)
             onActivated: telemetry.port = currentText
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
         }
 
         ComboBox {
@@ -38,17 +39,20 @@ Pane {
             model: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600]
             currentIndex: model.indexOf(telemetry.baud)
             onActivated: telemetry.baud = model[currentIndex]
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
         }
 
         Button {
             text: "Refresh"
             enabled: !telemetry.connected
             onClicked: telemetry.refreshPorts()
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
         }
 
         Button {
             text: telemetry.connected ? "Disconnect" : "Connect"
             onClicked: telemetry.toggleConnection()
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
         }
 
         Text {
