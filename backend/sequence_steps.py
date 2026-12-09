@@ -18,5 +18,5 @@ MAIN = [
 
 ABORT = [
     Step("ABORT: PURGING", "purge", expect=(PURGE,), skip_when=(UNARMED,), color="#CC0000"),
-    Step("ABORTED", "disarm", expect=(UNARMED,), delay=PURGE_SECONDS,  color="#CC0000"),
+    Step("ABORTED", "disarm", expect=(UNARMED,), delay=PURGE_SECONDS, color="#CC0000"),
 ]
