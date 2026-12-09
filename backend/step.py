@@ -10,3 +10,4 @@ class Step:
     color: str = "#888888"
     skip_when: tuple = ()
     resync: bool = True
+    locked: bool = False

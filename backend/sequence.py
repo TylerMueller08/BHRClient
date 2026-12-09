@@ -48,7 +48,9 @@ class Sequence:
 
     @property
     def button_enabled(self):
-        return self._phase in (READY, DONE, FAILED)
+        if self._phase in (DONE, FAILED):
+            return True
+        return self._phase == READY and bool(self._step.button) and not self._step.locked
 
     @property
     def button_hold(self):
