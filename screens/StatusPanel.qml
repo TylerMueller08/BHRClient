@@ -19,6 +19,13 @@ Pane {
     palette.text: "#CCCCCC"
     palette.highlight: "#2F343A"
     palette.highlightedText: "#FFFFFF"
+
+    palette.disabled.button: "#1C1E21"
+    palette.disabled.buttonText: "#5A5F66"
+    palette.disabled.window: "#1C1E21"
+    palette.disabled.windowText: "#5A5F66"
+    palette.disabled.base: "#1C1E21"
+    palette.disabled.text: "#5A5F66"
     
     font.family: "Segoe UI"
     font.pointSize: 10
@@ -40,6 +47,7 @@ Pane {
         ComboBox {
             Layout.preferredWidth: 150
             enabled: !telemetry.connected
+            opacity: enabled ? 1.0 : 0.5
             model: telemetry.ports
             currentIndex: telemetry.ports.indexOf(telemetry.port)
             onActivated: telemetry.port = currentText
@@ -49,6 +57,7 @@ Pane {
         ComboBox {
             Layout.preferredWidth: 110
             enabled: !telemetry.connected
+            opacity: enabled ? 1.0 : 0.5
             model: [9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600]
             currentIndex: model.indexOf(telemetry.baud)
             onActivated: telemetry.baud = model[currentIndex]
@@ -58,6 +67,7 @@ Pane {
         Button {
             text: "Refresh"
             enabled: !telemetry.connected
+            opacity: enabled ? 1.0 : 0.5
             onClicked: telemetry.refreshPorts()
             HoverHandler { cursorShape: Qt.PointingHandCursor }
         }

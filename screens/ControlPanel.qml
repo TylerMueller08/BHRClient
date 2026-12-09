@@ -13,8 +13,8 @@ Rectangle {
         spacing: 10
 
         HoldButton {
-            Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.preferredWidth: parent.height
             text: sequence.button
             baseColor: sequence.buttonColor
             needsHold: sequence.buttonHold
@@ -28,27 +28,13 @@ Rectangle {
             Layout.preferredWidth: 2
         }
 
-        Rectangle {
-            color: "#CC0000"
-            radius: 10
+        HoldButton {
             Layout.fillHeight: true
             Layout.preferredWidth: parent.height
-
-            Text {
-                anchors.centerIn: parent
-                text: "Abort"
-                font.family: "Segoe UI"
-                font.weight: Font.Bold
-                font.pointSize: 24
-                color: "#cccccc"
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: telemetry.sendCommand("ABORT", "EMERGENCY")
-            }
+            text: "ABORT"
+            baseColor: "#CC0000"
+            enabled: telemetry.connected && sequence.canAbort
+            onActivated: sequence.pressAbort()
         }
     }
 }
