@@ -31,13 +31,8 @@ class Input:
             "states": {str(v): {"text": text, "color": color} for v, (text, color) in self.states.items()},
         }
 
-@dataclass
+@dataclass(frozen=True)
 class Output:
     key: str
     label: str
-    code: int
-    color: str = "#4A4E57"   # Sent as CMD,<code>,<id>
-    confirm: bool = False      # Hold button to send command.
-
-    def to_qml(self):
-        return {"key": self.key, "label": self.label, "color": self.color, "confirm": self.confirm}
+    code: int # Sent as CMD,<code>,<id>.

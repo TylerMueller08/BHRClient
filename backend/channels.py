@@ -9,13 +9,11 @@ CHANNELS = [
     Input("cont2", "Spare Pyro", "continuity", column=4, states=GOOD_BAD),
     Input("state", "System State", "state", column=5, states=SYSTEM_STATES),
 
-    Output("disarm", "DISARM", code=0, color="#4A4F57"),
-    Output("arm", "ARM", code=1, color="#A86A00", confirm=True),
-    Output("load", "LOAD", code=2, color="#1E6FD9", confirm=True),
-    Output("loaded", "LOADED", code=3, color="#8E44AD"),
-    Output("fire", "FIRE", code=4, color="#CC0000", confirm=True),
-    Output("purge", "PURGE", code=5, color="#00807F"),
-    Output("purged", "PURGED", code=6, color="#2E7D32"),
-    Output("completed", "COMPLETED", code=7, color="#3B9B5A"),
-    Output("aborted", "ABORTED", code=8, color="#8B0000")
+    Output("disarm", "DISARM", code=0),
+    Output("arm", "ARM", code=1),
+    Output("load", "LOAD", code=2),
+    Output("loaded", "LOADED", code=3),
+    Output("fire", "FIRE", code=4),
+    Output("purge", "PURGE", code=5),
+    Output("purged", "PURGED", code=6)
 ]
