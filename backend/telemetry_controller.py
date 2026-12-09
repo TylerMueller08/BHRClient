@@ -5,6 +5,7 @@ from PySide6.QtCore import QObject, QTimer, Property, Signal, Slot
 from PySide6.QtGui import QVector3D
 
 from backend import config
+from backend.channel import Output
 from backend.channel_groups import BY_KEY, GAUGES, INPUTS, OUTPUTS, STATUSES
 from backend.command_queue import CommandQueue
 from backend.connection import Connection
@@ -18,9 +19,10 @@ LOG_FOLDER = BASE / "logs"
 
 class TelemetryController(QObject):
     dataChanged = Signal()
-    attitudeChanged = Signal()
     linkChanged = Signal()
+    attitudeChanged = Signal()
     logLine = Signal(str)
+    stateReceived = Signal(int)
 
     def __init__(self):
         super().__init__()
@@ -57,6 +59,7 @@ class TelemetryController(QObject):
             self._store.add(data, time.monotonic() - self._start)
             self._graph_dirty = True
             self.dataChanged.emit()
+            self.stateReceived.emit(int(round(data["state"])))
         elif kind == "ack":
             self._queue.handle_ack(data)
 
@@ -85,6 +88,17 @@ class TelemetryController(QObject):
 
     def _on_connection_changed(self):
         self.linkChanged.emit()
+
+    def send_output(self, key):
+        output = BY_KEY.get(key)
+        if not isinstance(output, Output):
+            return False
+        if not self._connection.connected:
+            self._record("ERROR", "Not connected")
+            self._set_command_status("Not connected")
+            return False
+        self._queue.send(output)
+        return True
 
 
     # ----- Helpers -----

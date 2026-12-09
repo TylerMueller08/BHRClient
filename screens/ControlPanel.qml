@@ -12,27 +12,14 @@ Rectangle {
         anchors.margins: 10
         spacing: 10
 
-        Rectangle {
-            color: "#008000"
-            radius: 10
+        HoldButton {
+            Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.preferredWidth: parent.height
-
-            Text {
-                anchors.centerIn: parent
-                text: "Arm"
-                font.family: "Segoe UI"
-                font.weight: Font.Bold
-                font.pointSize: 24
-                color: "#cccccc"
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: telemetry.sendCommand("LAUNCH_SEQUENCE", "ARMED")
-            }
+            text: sequence.button
+            baseColor: sequence.buttonColor
+            needsHold: sequence.buttonHold
+            enabled: telemetry.connected && sequence.buttonEnabled
+            onActivated: sequence.pressMain()
         }
 
         Terminal {

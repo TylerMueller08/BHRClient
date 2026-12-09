@@ -1,14 +1,16 @@
+UNARMED, ARMED, LOADING, LOADED, FIRE, PURGE, PURGED = range(7)
+
 GOOD_BAD = {
     1: ("GOOD", "#2E9E4F"),
     0: ("BAD", "#CC0000"),
 }
 
 SYSTEM_STATES = {
-    0: ("UNARMED", "#808080"),
-    1: ("ARMED", "#FFA500"),
-    2: ("LOADING", "#1E6FD9"),
-    3: ("LOADED", "#8E44AD"),
-    4: ("FIRE", "#CC0000"),
-    5: ("PURGE", "#00A8A8"),
-    6: ("PURGED", "#2E9E4F"),
+    UNARMED: ("UNARMED", "#808080"),
+    ARMED: ("ARMED", "#FFA500"),
+    LOADING: ("LOADING", "#1E6FD9"),
+    LOADED: ("LOADED", "#8E44AD"),
+    FIRE: ("FIRE", "#CC0000"),
+    PURGE: ("PURGE", "#00A8A8"),
+    PURGED: ("PURGED", "#2E9E4F"),
 }
