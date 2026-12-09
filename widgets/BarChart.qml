@@ -90,7 +90,7 @@ Item {
         x: parent.width * 0.12
         y: parent.height * 0.86
         width: parent.width * 0.1
-        text: barChart.minValue
+        text: barChart.minValue + barChart.unit
         color: "#cccccc"
         font.pixelSize: 15
         font.family: "Segoe UI"

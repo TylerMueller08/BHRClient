@@ -9,10 +9,10 @@ CHANNELS = [
     Input("cont2", "Spare Pyro", "continuity", column=5, states=GOOD_BAD),
     Input("state", "System State", "state", column=4, states=SYSTEM_STATES),
 
-    Input("roll", "Roll", "angle", "deg", column=6, min=-180, max=180, gauge=False),
-    Input("pitch", "Pitch", "angle", "deg", column=7, min=-180, max=180, gauge=False),
-    Input("yaw", "Yaw", "angle", "deg", column=8, min=-180, max=180, gauge=False),
-
+    Input("altitude", "Altitude", "height", "km", column=6, min=0, max=100, gauge=False),
+    Input("roll", "Roll", "angle", "deg", column=7, min=-180, max=180, gauge=False),
+    Input("pitch", "Pitch", "angle", "deg", column=8, min=-180, max=180, gauge=False),
+    Input("yaw", "Yaw", "angle", "deg", column=9, min=-180, max=180, gauge=False),
 
     Output("disarm", "DISARM", code=0),
     Output("arm", "ARM", code=1),

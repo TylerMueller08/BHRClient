@@ -48,7 +48,7 @@ class FakeRocket:
         time = self._clock() - self._start
         if self.state == LOADING and self._clock() - self._loading_since >= LOAD_SECONDS:
             self.state = LOADED
-        spread = 8 if self.state == FIRE else 0.3
+        spread = 15 if self.state == FIRE else 0.3
         values = {
             "pt": 95 + 3 * math.sin(time) + random.uniform(-0.5, 0.5),
             "tank": 12 + random.uniform(-0.05, 0.05),
@@ -56,6 +56,8 @@ class FakeRocket:
             "cont1": 1,
             "cont2": 1,
             "state": self.state,
+
+            "altitude": 30 + random.uniform(-1, 1) if self.state == FIRE else 0,
             "roll": random.uniform(-spread, spread),
             "pitch": random.uniform(-spread, spread),
             "yaw": random.uniform(-spread, spread),

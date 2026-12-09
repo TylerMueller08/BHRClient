@@ -39,7 +39,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 6
         visible: root.needsHold && root.enabled
-        text: "Hold for 1 Second"
+        text: "Hold to Activate"
         color: "#FFFFFF"
         opacity: 0.7
         font.family: "Segoe UI"

@@ -58,10 +58,11 @@ Rectangle {
                     id: barChart
                     anchors.centerIn: parent
 
-                    title: "Altitude"
-                    value: telemetry ? telemetry.altitude : 0
-                    minValue: 0
-                    maxValue: 100
+                    title: telemetry.altitude.label
+                    value: telemetry.values["altitude"] || 0
+                    minValue: telemetry.altitude.min
+                    maxValue: telemetry.altitude.max
+                    unit: telemetry.altitude.unit
                     accentColor: "#ababab"
                 }
             }

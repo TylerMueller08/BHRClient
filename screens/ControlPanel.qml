@@ -73,6 +73,7 @@ Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: parent.height
                 text: "ABORT"
+                holdMs: 500
                 baseColor: "#CC0000"
                 enabled: telemetry.connected && sequence.canAbort
                 onActivated: sequence.pressAbort()

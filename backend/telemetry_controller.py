@@ -182,15 +182,6 @@ class TelemetryController(QObject):
     @Property("QVariantMap", notify=dataChanged)
     def values(self): return self._store.values
 
-    @Property(QVector3D, notify=dataChanged)
-    def attitude(self):
-        value = self._store.values
-        return QVector3D(
-            float(value.get("roll", 0.0)),
-            float(value.get("yaw", 0.0)),
-            float(value.get("pitch", 0.0)),
-        )
-
     @Property(str, notify=dataChanged)
     def activeGauge(self): return self._active
 
@@ -225,3 +216,15 @@ class TelemetryController(QObject):
     @baud.setter
     def baud(self, value):
         self._connection.baud = int(value)
+
+    @Property("QVariantMap", constant=True)
+    def altitude(self): return BY_KEY["altitude"].to_qml()
+
+    @Property(QVector3D, notify=dataChanged)
+    def attitude(self):
+        value = self._store.values
+        return QVector3D(
+            float(value.get("roll", 0.0)),
+            float(value.get("yaw", 0.0)),
+            float(value.get("pitch", 0.0)),
+        )
