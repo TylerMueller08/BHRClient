@@ -6,8 +6,8 @@ CHANNELS = [
     Input("tank", "Tank", "force", "lbs", column=1, min=0, max=50,   color="#00984F", decimals=2),
     Input("engine", "Engine", "force", "lbs", column=2, min=0, max=120,  color="#D97706"),
     Input("cont1", "Launch Pyro", "continuity", column=3, states=GOOD_BAD),
-    Input("cont2", "Spare Pyro", "continuity", column=4, states=GOOD_BAD),
-    Input("state", "System State", "state", column=5, states=SYSTEM_STATES),
+    Input("cont2", "Spare Pyro", "continuity", column=5, states=GOOD_BAD),
+    Input("state", "System State", "state", column=4, states=SYSTEM_STATES),
 
     Output("disarm", "DISARM", code=0),
     Output("arm", "ARM", code=1),

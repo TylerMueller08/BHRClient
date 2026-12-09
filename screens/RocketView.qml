@@ -24,8 +24,6 @@ ColumnLayout {
             Component.onCompleted: forceActiveFocus()
             TapHandler { onTapped: view.forceActiveFocus() }
 
-            
-
             property var held: ({})
             property real degPerSec: 90
 
@@ -38,10 +36,7 @@ ColumnLayout {
                 antialiasingMode: SceneEnvironment.MSAA
             }
 
-            PerspectiveCamera {
-                
-            }
-
+            PerspectiveCamera {}
 
             FrameAnimation {
                 running: true
@@ -53,8 +48,6 @@ ColumnLayout {
                         rocketView.resetOrientation();
                     }
                     rocket.rotateNode.eulerRotation = telemetry.attitude
-                    
-
                 }
             }
 
@@ -81,8 +74,6 @@ ColumnLayout {
                 camera: cameraNode
             }
         }
-
-            
     }
 
     Rectangle {

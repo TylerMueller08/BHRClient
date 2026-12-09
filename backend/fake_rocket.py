@@ -1,7 +1,8 @@
 import math, random, time
 from backend.channel_groups import INPUTS, OUTPUTS
+from backend.states import ARMED, FIRE, LOADED, LOADING, PURGE, PURGED, UNARMED
 
-UNARMED, ARMED, LOADING, LOADED, FIRE, PURGE, PURGED = range(7)
+LOAD_SECONDS = 3
 _KEY_OF_CODE = {output.code: output.key for output in OUTPUTS}
 
 class FakeRocket:
@@ -9,6 +10,7 @@ class FakeRocket:
         self._clock = clock
         self._start = clock()
         self._text = ""
+        self._loading_since = 0.0
         self.state = UNARMED
 
     def handle(self, data):
@@ -32,6 +34,7 @@ class FakeRocket:
             self.state = UNARMED
         elif key == "load" and self.state == ARMED:
             self.state = LOADING
+            self._loading_since = self._clock()
         elif key == "loaded" and self.state == LOADING:
             self.state = LOADED
         elif key == "fire":
@@ -43,6 +46,8 @@ class FakeRocket:
 
     def telemetry(self):
         time = self._clock() - self._start
+        if self.state == LOADING and self._clock() - self._loading_since >= LOAD_SECONDS:
+            self.state = LOADED
         values = {
             "pt": 95 + 3 * math.sin(time) + random.uniform(-0.5, 0.5),
             "tank": 12 + random.uniform(-0.05, 0.05),
