@@ -27,7 +27,7 @@ class TelemetryController(QObject):
         super().__init__()
         saved = config.load(CONFIG_FILE)
         self._store = TelemetryStore([channel.key for channel in INPUTS])
-        self._logfile = LogFile(LOG_FOLDER)
+        self._logfile = LogFile(LOG_FOLDER, INPUTS)
         self._connection = Connection(saved["port"], saved["baud"])
         self._queue = CommandQueue(self._connection.send, self._record, self._set_command_status)
         self._command_status = "Ready"
@@ -52,14 +52,16 @@ class TelemetryController(QObject):
         kind, data = parse_line(line)
         if kind is None:
             return
-        self._record("RECEIVED", line.strip(), show=(kind != "telemetry"))
         if kind == "telemetry":
+            self._logfile.write_telemetry(data)
             self._store.add(data, time.monotonic() - self._start)
             self._graph_dirty = True
             self.dataChanged.emit()
             self.stateReceived.emit(int(round(data["state"])))
-        elif kind == "ack":
-            self._queue.handle_ack(data)
+        else:
+            self._record("RECEIVED", line.strip())
+            if kind == "ack":
+                self._queue.handle_ack(data)
 
 
     # ----- Connection Events -----
