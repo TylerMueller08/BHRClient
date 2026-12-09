@@ -1,4 +1,4 @@
-import math, random, time
+import time
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QTimer, Property, Signal, Slot
@@ -20,7 +20,6 @@ LOG_FOLDER = BASE / "logs"
 class TelemetryController(QObject):
     dataChanged = Signal()
     linkChanged = Signal()
-    attitudeChanged = Signal()
     logLine = Signal(str)
     stateReceived = Signal(int)
 
@@ -33,7 +32,6 @@ class TelemetryController(QObject):
         self._queue = CommandQueue(self._connection.send, self._record, self._set_command_status)
         self._command_status = "Ready"
         self._start = time.monotonic()
-        self._attitude = QVector3D(0, 0, 0)
         self._active = GAUGES[0].key
         self._graph = None
         self._graph_dirty = False
@@ -120,13 +118,6 @@ class TelemetryController(QObject):
 
     def _tick(self):
         self._queue.tick()
-        elapsed = time.monotonic() - self._start
-        self._attitude = QVector3D(
-            4 * math.sin(elapsed * 2.0 + random.random() + 5),
-            (90 * elapsed) % 360,
-            4 * math.sin(elapsed * 2.6),
-        )
-        self.attitudeChanged.emit()
         if self._graph_dirty:
             self._graph_dirty = False
             self._refresh_graph()
@@ -191,8 +182,14 @@ class TelemetryController(QObject):
     @Property("QVariantMap", notify=dataChanged)
     def values(self): return self._store.values
 
-    @Property(QVector3D, notify=attitudeChanged)
-    def attitude(self): return self._attitude
+    @Property(QVector3D, notify=dataChanged)
+    def attitude(self):
+        value = self._store.values
+        return QVector3D(
+            float(value.get("roll", 0.0)),
+            float(value.get("yaw", 0.0)),
+            float(value.get("pitch", 0.0)),
+        )
 
     @Property(str, notify=dataChanged)
     def activeGauge(self): return self._active

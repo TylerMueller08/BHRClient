@@ -19,10 +19,15 @@ class Input:
     decimals: int = 1
     color: str = "#CCCCCC"
     states: dict = field(default_factory=dict)
+    gauge: bool = True
 
     @property
     def is_gauge(self):
-        return not self.states
+        return self.gauge and not self.states
+
+    @property
+    def is_status(self):
+        return bool(self.states)
 
     def to_qml(self):
         return {

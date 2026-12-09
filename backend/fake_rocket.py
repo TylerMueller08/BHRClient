@@ -48,13 +48,17 @@ class FakeRocket:
         time = self._clock() - self._start
         if self.state == LOADING and self._clock() - self._loading_since >= LOAD_SECONDS:
             self.state = LOADED
+        spread = 8 if self.state == FIRE else 0.3
         values = {
             "pt": 95 + 3 * math.sin(time) + random.uniform(-0.5, 0.5),
             "tank": 12 + random.uniform(-0.05, 0.05),
             "engine": 60 + random.uniform(-3, 3) if self.state == FIRE else random.uniform(0, 0.3),
             "cont1": 1,
             "cont2": 1,
-            "state": self.state
+            "state": self.state,
+            "roll": random.uniform(-spread, spread),
+            "pitch": random.uniform(-spread, spread),
+            "yaw": random.uniform(-spread, spread),
         }
         fields = [f"{values.get(channel.key, 0):.2f}" for channel in INPUTS]
         return ",".join(fields) + f",{int(time * 1000)}"
